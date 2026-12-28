@@ -18,6 +18,11 @@ end
 function pct_cooperation(model)
     return any(ag.strategy == :C for ag in allagents(model)) ? 1.0 : 0.0
 end
+
+function coop_rate(model)
+    isempty(model.coop_window_log) && return 0.0
+    return model.coop_window_log[end]
+end
 #payoff by kind
 function mean_payoff_ALLC(model)
     agents = [ag for ag in allagents(model) if ag.kind == :ALLC]

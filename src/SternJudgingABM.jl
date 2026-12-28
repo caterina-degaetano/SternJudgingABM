@@ -5,6 +5,7 @@ using Plots
 using StatsPlots
 using CSV
 using Statistics
+using HypothesisTests
 using DataFrames
 
 #Agent and Model structs
@@ -31,11 +32,11 @@ function run_all(steps=1.0e7)
     data_noisy = run_noisy_info(steps)
     
     println("Running Ambiguity model")
-    data_ambiguity = run_ambiguity(steps)
+    data_ambiguity = run_ambiguity(steps, 1)
     
     return data_perfect, data_noisy, data_ambiguity
 end
 
-export run_all, run_perfect_info, run_noisy_info, run_ambiguity
+export run_all, run_perfect_info, run_noisy_info, run_ambiguity, ambiguity_coop, sweep_ambiguity_coop, coop_decay
 
 end
